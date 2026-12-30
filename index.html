@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUMAN-EPIC RENAISSANCE</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #18251c;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+header {
+  padding: 25px 10px;
+  background: #263d2b;
+}
+
+h1 { color: #e8c477; }
+
+.world {
+  padding: 35px 15px;
+  background: linear-gradient(#729b74, #344d31);
+}
+
+.mammoth {
+  font-size: 85px;
+  margin: 20px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 15px;
+}
+
+.stat {
+  background: #304632;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.actions {
+  padding: 15px;
+}
+
+button {
+  width: 90%;
+  padding: 16px;
+  margin: 7px;
+  border: none;
+  border-radius: 12px;
+  background: #c49a52;
+  color: #172016;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+#message {
+  padding: 20px;
+  color: #e8c477;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🦣 HUMAN-EPIC</h1>
+<p>RENAISSANCE</p>
+<p>Survis. Évolue. Construis.</p>
+</header>
+
+<div class="world">
+<h2>🌍 Préhistoire</h2>
+<div class="mammoth">🧑🏻‍🦱</div>
+<p>Ton premier humain commence son aventure.</p>
+</div>
+
+<div class="stats">
+<div class="stat">❤️ Vie : <span id="vie">100</span></div>
+<div class="stat">🍖 Nourriture : <span id="food">50</span></div>
+<div class="stat">💧 Eau : <span id="eau">50</span></div>
+<div class="stat">🏠 Abri : <span id="abri">0</span></div>
+<div class="stat">⭐ Expérience : <span id="xp">0</span></div>
+<div class="stat">📅 Jour : <span id="jour">1</span></div>
+</div>
+
+<div class="actions">
+<h2>Actions</h2>
+
+<button onclick="chasser()">🏹 Chasser</button>
+<button onclick="boire()">💧 Chercher de l'eau</button>
+<button onclick="construire()">🪵 Construire un abri</button>
+<button onclick="explorer()">🌲 Explorer</button>
+<button onclick="dormir()">🌙 Dormir</button>
+
+<div id="message">Bienvenue dans ton aventure !</div>
+</div>
+
+<script>
+let vie = 100;
+let food = 50;
+let eau = 50;
+let abri = 0;
+let xp = 0;
+let jour = 1;
+
+function afficher() {
+ document.getElementById("vie").textContent = vie;
+ document.getElementById("food").textContent = food;
+ document.getElementById("eau").textContent = eau;
+ document.getElementById("abri").textContent = abri;
+ document.getElementById("xp").textContent = xp;
+ document.getElementById("jour").textContent = jour;
+}
+
+function action(message) {
+ food = Math.max(0, food - 5);
+ eau = Math.max(0, eau - 5);
+ vie = Math.max(0, vie - 2);
+ jour++;
+ document.getElementById("message").textContent = message;
+ if (vie === 0) {
+  document.getElementById("message").textContent =
+  "💀 Ton aventure est terminée.";
+ }
+ afficher();
+}
+
+function chasser() {
+ if (vie <= 0) return;
+ food = Math.min(100, food + 25);
+ xp += 10;
+ action("🏹 Bonne chasse ! Tu as trouvé de la nourriture.");
+}
+
+function boire() {
+ if (vie <= 0) return;
+ eau = Math.min(100, eau + 30);
+ action("💧 Tu as trouvé une source d'eau.");
+}
+
+function construire() {
+ if (vie <= 0) return;
+ if (food < 10) {
+  document.getElementById("message").textContent =
+  "Il te faut au moins 10 nourritures.";
+  return;
+ }
+ food -= 10;
+ abri++;
+ xp += 15;
+ action("🪵 Ton abri est plus solide !");
+}
+
+function explorer() {
+ if (vie <= 0) return;
+ xp += 20;
+ action("🌲 Tu découvres un nouveau territoire !");
+}
+
+function dormir() {
+ if (vie <= 0) return;
+ vie = Math.min(100, vie + 20);
+ action("🌙 Tu te reposes et récupères de la vie.");
+}
+
+afficher();
+</script>
+
+</body>
+</html>
